@@ -1,0 +1,23 @@
+SISTEMA DE TAREAS — RONNY VÉLEZ
+
+Windows / Visual Studio Code
+Abre la carpeta que contiene manage.py y ejecuta en PowerShell:
+
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py runserver
+
+Abre http://127.0.0.1:8000/ y crea tu primera tarea.
+
+Render / PostgreSQL
+1. Sube el contenido de la carpeta a un repositorio de GitHub.
+2. Crea una base de datos PostgreSQL en Render.
+3. Crea un Web Service de Python y conecta el repositorio.
+4. En Build Command escribe: bash build.sh
+5. En Start Command escribe: gunicorn config.wsgi:application
+6. Configura DATABASE_URL con la URL interna de PostgreSQL y SECRET_KEY
+   con una clave nueva generada para tu servicio.
+7. Pulsa Deploy y abre el enlace que Render le asigne al servicio.
+
+La lista es compartida entre quienes tengan acceso al sitio.

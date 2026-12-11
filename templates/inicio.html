@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de tareas · Ronny Vélez</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #101a2b; color: #f4f7fd; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 68rem; margin: auto; padding: clamp(1rem, 5vw, 4rem); }
+    h1 { font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1; margin: 0; }
+    h2, h3 { margin: 0 0 .75rem; }
+    header { margin-bottom: 2rem; }
+    header p, .helptext { color: #a8c7d0; }
+    .tablero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; align-items: start; }
+    section { background: #19283c; padding: 1.5rem; border: 1px solid #3b506a; border-radius: 1rem; min-width: 0; }
+    label { display: block; font-weight: 650; }
+    input, textarea { width: 100%; border: 1px solid #70849d; border-radius: .45rem; background: #101a2b; color: inherit; font: inherit; padding: .65rem; margin: .3rem 0; }
+    textarea { resize: vertical; }
+    .helptext { font-size: .875rem; }
+    .errorlist { color: #ffb6ac; }
+    button { background: #9dded4; color: #102420; border: 0; border-radius: .45rem; padding: .65rem 1rem; font: inherit; font-weight: 700; cursor: pointer; }
+    :focus-visible { outline: 3px solid #d4adff; outline-offset: 3px; }
+    .tareas { list-style: none; padding: 0; margin: 0; overflow-wrap: anywhere; }
+    .tareas li { padding: 1rem 0; border-top: 1px solid #3b506a; }
+    .tareas p { margin: 0; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Sistema de tareas</h1>
+      <p>Ronny Vélez</p>
+    </header>
+    <div class="tablero">
+      <section aria-labelledby="crear">
+        <h2 id="crear">Crear tarea</h2>
+        <form method="post">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit">Guardar tarea</button>
+        </form>
+      </section>
+      <section aria-labelledby="lista">
+        <h2 id="lista">Tareas guardadas</h2>
+        {% if tareas %}
+          <ul class="tareas">
+            {% for tarea in tareas %}
+              <li>
+                <h3>{{ tarea.titulo }}</h3>
+                {% if tarea.descripcion %}<p>{{ tarea.descripcion }}</p>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>Aún no hay tareas guardadas.</p>
+        {% endif %}
+      </section>
+    </div>
+  </main>
+</body>
+</html>
